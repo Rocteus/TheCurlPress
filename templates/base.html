@@ -26,6 +26,7 @@
           <li><a href="{{ url_for('hair_types') }}" {% if path.startswith('/hair-types') %}aria-current="page"{% endif %}>Hair Types</a></li>
           <li><a href="{{ url_for('bundle') }}" {% if path == '/bundle' or path == '/waitlist' %}aria-current="page"{% endif %}>Bundle</a></li>
           <li><a href="{{ url_for('inquiry') }}" {% if path == '/inquiry' %}aria-current="page"{% endif %}>Contact</a></li>
+          <li><a href="/partners" {% if path.startswith('/partners') %}aria-current="page"{% endif %}>Partners</a></li>
         </ul>
       </nav>
     </div>
@@ -44,6 +45,7 @@
         <a href="{{ url_for('hair_types') }}">Hair Types</a>
         <a href="{{ url_for('bundle') }}">Bundle</a>
         <a href="{{ url_for('inquiry') }}">Contact</a>
+        <a href="/partners">Partners</a>
       </nav>
       <p class="disclaimer">
         General hair-care guidance for informational purposes only. It is not medical advice.
