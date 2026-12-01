@@ -1,0 +1,50 @@
+{# Shared form pieces so the waitlist and inquiry forms look and behave the same. #}
+
+{# Spam trap: real people never see or fill this. app.py quietly drops submissions that do. #}
+{% macro honeypot() -%}
+<div class="hp" aria-hidden="true">
+  <label>Leave this field empty
+    <input type="text" name="website" tabindex="-1" autocomplete="off">
+  </label>
+</div>
+{%- endmacro %}
+
+{% macro input_field(id, name, label, type="text", value="", error=None, required=False, hint=None, autocomplete=None, maxlength=None) -%}
+<div class="field{% if error %} field--error{% endif %}">
+  <label for="{{ id }}">{{ label }}{% if not required %} <span class="field__opt">(optional)</span>{% endif %}</label>
+  <input id="{{ id }}" name="{{ name }}" type="{{ type }}" value="{{ value }}"
+         {% if required %}required{% endif %}
+         {% if autocomplete %}autocomplete="{{ autocomplete }}"{% endif %}
+         {% if maxlength %}maxlength="{{ maxlength }}"{% endif %}
+         {% if error %}aria-invalid="true" aria-describedby="{{ id }}-error"{% endif %}>
+  {% if hint %}<p class="field__hint">{{ hint }}</p>{% endif %}
+  {% if error %}<p class="field__error" id="{{ id }}-error">{{ error }}</p>{% endif %}
+</div>
+{%- endmacro %}
+
+{% macro select_field(id, name, label, options, selected="", error=None, required=False, placeholder=None) -%}
+<div class="field{% if error %} field--error{% endif %}">
+  <label for="{{ id }}">{{ label }}{% if not required %} <span class="field__opt">(optional)</span>{% endif %}</label>
+  <select id="{{ id }}" name="{{ name }}"
+          {% if required %}required{% endif %}
+          {% if error %}aria-invalid="true" aria-describedby="{{ id }}-error"{% endif %}>
+    {% if placeholder %}<option value="">{{ placeholder }}</option>{% endif %}
+    {% for value, text in options %}
+    <option value="{{ value }}"{% if value == selected %} selected{% endif %}>{{ text }}</option>
+    {% endfor %}
+  </select>
+  {% if error %}<p class="field__error" id="{{ id }}-error">{{ error }}</p>{% endif %}
+</div>
+{%- endmacro %}
+
+{% macro textarea_field(id, name, label, value="", error=None, required=False, maxlength=None, hint=None) -%}
+<div class="field{% if error %} field--error{% endif %}">
+  <label for="{{ id }}">{{ label }}{% if not required %} <span class="field__opt">(optional)</span>{% endif %}</label>
+  <textarea id="{{ id }}" name="{{ name }}" rows="6"
+            {% if required %}required{% endif %}
+            {% if maxlength %}maxlength="{{ maxlength }}"{% endif %}
+            {% if error %}aria-invalid="true" aria-describedby="{{ id }}-error"{% endif %}>{{ value }}</textarea>
+  {% if hint %}<p class="field__hint">{{ hint }}</p>{% endif %}
+  {% if error %}<p class="field__error" id="{{ id }}-error">{{ error }}</p>{% endif %}
+</div>
+{%- endmacro %}

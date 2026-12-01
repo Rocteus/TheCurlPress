@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+<article class="press-article">
+  <a class="press-back" href="{{ url_for('press') }}">← Back to The Press</a>
+  <header class="press-article-header">
+    <div class="press-meta">
+      <span>{{ post.date }}</span>
+      {% if post.category %}<span>• {{ post.category }}</span>{% endif %}
+      {% if post.status != "published" %}<span class="draft-badge">Draft</span>{% endif %}
+    </div>
+    <h1>{{ post.title }}</h1>
+    {% if post.subtitle %}<p class="press-subtitle">{{ post.subtitle }}</p>{% endif %}
+  </header>
+
+  <div class="press-article-body">
+    {{ post.body_html | safe }}
+  </div>
+
+  {% include "_subscribe.html" %}
+</article>
+{% endblock %}

@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}Your results | {{ brand }}{% endblock %}
+
+{% block content %}
+<section class="container--narrow page">
+  <p class="eyebrow">Your results</p>
+  <h1>Your hair profile</h1>
+  <hr class="rule">
+
+  {# Pattern photo (from content.py); shown only once the file exists. "Not sure" shows none. #}
+  {% set pattern_img = resolve_image(pattern_type.image) if pattern_type else None %}
+  {% if pattern_img %}
+  <figure class="media-figure results__photo">
+    <div class="media media--hero">
+      <img class="media__img" src="{{ url_for('static', filename=pattern_img) }}" alt="{{ pattern_type.alt }}" loading="lazy">
+    </div>
+    <figcaption><strong>{{ pattern_type.name }}.</strong> {{ pattern_type.tagline }}</figcaption>
+  </figure>
+  {% endif %}
+
+  <dl class="profile">
+    {% for row in summary %}
+    <div>
+      <dt>{{ row.field }}</dt>
+      <dd>{{ row.value }}</dd>
+    </div>
+    {% endfor %}
+  </dl>
+
+  {% if notes %}
+  <div class="note">
+    <p>Good to know</p>
+    <ul>
+      {% for n in notes %}<li>{{ n }}</li>{% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+
+  <h2 class="results__h2">Your starting routine</h2>
+  <ol class="routine">
+    {% for tip in tips %}
+    <li>{{ tip }}</li>
+    {% endfor %}
+  </ol>
+
+  {# ---- PAID BUNDLE CTA (sits right below the routine) ---- #}
+  <aside class="cta-card" data-slot="bundle-cta" aria-labelledby="bundle-cta-title">
+    <span class="badge">Go deeper</span>
+    <h2 id="bundle-cta-title">Ready for the <em>full playbook?</em></h2>
+    <p>
+      This routine is your starting point. The {{ bundle_name }}{% if bundle_price %} ({{ bundle_price }}){% endif %}
+      expands on the exact tags in your profile:
+    </p>
+    <ul class="chips">
+      {% for row in summary %}<li>{{ row.field }}: {{ row.value }}</li>{% endfor %}
+    </ul>
+
+    {# DRAFT: edit to match the real bundle contents #}
+    <ul class="checklist">
+      <li><strong>Wash-day workflows</strong>, step by step, matched to your pattern, porosity, and density.</li>
+      <li><strong>Product pairing rules</strong> so the products you layer work together on your hair.</li>
+      <li><strong>Styling techniques</strong> for definition, stretching, and low-tension styles.</li>
+      {# One unified bundle: adult and kids' content for everyone, no separate kids version. #}
+      <li><strong>Kids' Curl Care &amp; Low-Tension Styling</strong>, a dedicated section for parents and caregivers, in the same bundle.</li>
+    </ul>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="{{ url_for('checkout') }}">Get the Bundle</a>
+      <a class="btn btn-ghost" href="{{ url_for('bundle') }}">See what is inside</a>
+    </div>
+  </aside>
+
+  {# ---- FUTURE SLOT: affiliate product recommendations (hidden until built) ---- #}
+  <section aria-label="Recommended products" data-slot="affiliate-recs" hidden></section>
+
+  <div class="results__actions">
+    <a class="btn btn-ghost" href="{{ url_for('quiz') }}">Edit my answers</a>
+    <form method="post" action="{{ url_for('restart') }}">
+      <button type="submit" class="btn btn-ghost">Retake from scratch</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

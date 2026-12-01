@@ -1,0 +1,190 @@
+{% extends "base.html" %}
+
+{% block title %}{{ bundle_name }} | {{ brand }}{% endblock %}
+{% block description %}The {{ bundle_name }}{% if bundle_price %} ({{ bundle_price }}){% endif %}: adult textured-hair playbooks and routines plus a Kids' Curl Care and Low-Tension Styling section, in one bundle.{% endblock %}
+
+{% block content %}
+{% from "_form_macros.html" import input_field, select_field, honeypot %}
+{# DRAFT: all bundle copy below is placeholder. Edit to match what you actually ship. #}
+{# CHECKOUT HOOK: every "Get the Bundle" button points at /checkout (see app.py).
+   Set CHECKOUT_URL there once you have a payment link; no template edits needed. #}
+
+{# ---------- Hero ---------- #}
+<section class="container--narrow page center">
+  <p class="eyebrow">One bundle, adults and kids</p>
+  <h1>The All-in-One Diagnostic <em><span class="nowrap">E-Book</span> Bundle</em></h1>
+  <hr class="rule">
+  <p class="lead">
+    Adult textured-hair playbooks and routines, plus a dedicated Kids' Curl Care &amp;
+    Low-Tension Styling section, all in a single bundle.
+  </p>
+  {% if bundle_price %}
+  <p class="price">{{ bundle_price }}<span class="price__note">One bundle for adult and kids' hair</span></p>
+  {% endif %}
+  <div class="btn-row" style="justify-content:center">
+    <a class="btn btn-primary btn-lg" href="{{ url_for('checkout') }}">Get the Bundle</a>
+    <a class="btn btn-ghost btn-lg" href="{{ url_for('quiz') }}">Take the free quiz first</a>
+  </div>
+  {% if not checkout_url %}
+  <p class="fineprint">Checkout opens soon. Join the waitlist below to be the first to know.</p>
+  {% endif %}
+</section>
+
+{# ---------- Free vs Paid ---------- #}
+<section class="section" aria-labelledby="compare-title">
+  <div class="container">
+    <div class="section__head center">
+      <h2 id="compare-title">Free Diagnostic vs. <em>E-Book Bundle</em></h2>
+      <p>Start free. Upgrade when you want the full playbook.</p>
+    </div>
+
+    <div class="compare">
+      <article class="card compare__card">
+        <div>
+          <span class="badge">Free</span>
+          <h3>Free Diagnostic</h3>
+          <p class="compare__tag">Your starting point</p>
+        </div>
+        <ul class="checklist">
+          <li>6-question textured-hair quiz (3C&ndash;4C, adult or kid hair)</li>
+          <li>Profile summary: pattern, porosity, density, strand, goal</li>
+          <li>A short, ordered starting routine</li>
+          <li class="no">Full wash-day workflows</li>
+          <li class="no">Product pairing rules</li>
+          <li class="no">Styling techniques</li>
+          <li class="no">Kids' Curl Care &amp; Low-Tension Styling section</li>
+        </ul>
+        <a class="btn btn-ghost" href="{{ url_for('quiz') }}">Take the Free Quiz</a>
+      </article>
+
+      <article class="card compare__card compare__card--paid">
+        <div>
+          <span class="badge">Full playbook</span>
+          <h3>All-in-One E-Book Bundle</h3>
+          {% if bundle_price %}<p class="compare__price">{{ bundle_price }}<span>adult and kids included</span></p>{% endif %}
+          <p class="compare__tag">Expands on your profile tags</p>
+        </div>
+        <ul class="checklist">
+          <li>Everything in the free diagnostic</li>
+          <li><strong>Wash-day workflows</strong> matched to your profile</li>
+          <li><strong>Product pairing rules</strong> for layering what you use</li>
+          <li><strong>Profile playbooks</strong> grounded in real-life experience</li>
+          <li><strong>Styling techniques</strong> for definition, stretching, and low-tension styles</li>
+          <li><strong>Kids' Curl Care &amp; Low-Tension Styling</strong> section for parents and caregivers</li>
+        </ul>
+        <a class="btn btn-primary" href="{{ url_for('checkout') }}">Get the Bundle</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+{# ---------- What's inside ---------- #}
+<section class="section section--tint" aria-labelledby="inside-title">
+  <div class="container">
+    <div class="section__head center">
+      <p class="eyebrow">What's inside</p>
+      <h2 id="inside-title">Built around <em>your profile tags</em></h2>
+      <p>Organized by the same tags your quiz result uses: pattern, porosity, density, strand thickness, and goal. One bundle covers adult and kids' hair.</p>
+    </div>
+    <ul class="inside inside--3">
+      {# DRAFT: only keep "grounded in real-life experience" once the playbook content really is yours (quiz.py tips are still placeholder). #}
+      <li class="card inside__wide">
+        <span class="badge">Adult playbooks and routines</span>
+        <h3>A playbook for your profile</h3>
+        <p>Pattern, porosity, density, strand thickness, and goal come together in playbooks grounded in real-life experience, so you know what to try first and how to adjust.</p>
+      </li>
+      <li class="card">
+        <h3>Wash-day workflows</h3>
+        <p>Step-by-step wash days organized by pattern, porosity, and density.</p>
+      </li>
+      <li class="card">
+        <h3>Product pairing rules</h3>
+        <p>How to match cleansers, conditioners, leave-ins, and sealants so they work together.</p>
+      </li>
+      <li class="card">
+        <h3>Styling techniques</h3>
+        <p>Definition, stretching, and low-tension styles, explained for different strand types.</p>
+      </li>
+      <li class="card inside__wide">
+        <span class="badge">Included in the same bundle</span>
+        <h3>Kids' Curl Care &amp; Low-Tension Styling</h3>
+        <p>A dedicated section for parents and caregivers: gentle detangling, low-tension styles, tear-free wash days, and simple moisture routines. Want a taste first? Read the free <a href="{{ url_for('hair_types_kids') }}">Kids' Curl Patterns guide</a>.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+{# ---------- FAQ ---------- #}
+<section class="section" aria-labelledby="faq-title">
+  <div class="container">
+    <div class="section__head center">
+      <h2 id="faq-title">Frequently asked <em>questions</em></h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>What does the bundle cost?</summary>
+        <p>{% if bundle_price %}{{ bundle_price }} for the {{ bundle_name }}.{% else %}Pricing will be announced soon.{% endif %} Adult and kids' content come together in one bundle, so there is no separate kids' version to buy.</p>
+      </details>
+      <details>
+        <summary>Do I need to take the free quiz first?</summary>
+        <p>It isn't required, but the bundle is organized around the same profile tags the quiz uses, so your result shows you where to start.</p>
+      </details>
+      <details>
+        <summary>Is this for adult hair, kid hair, or both?</summary>
+        <p>Both, in one bundle. It covers 3C&ndash;4C textured hair for adults and includes a dedicated Kids' Curl Care &amp; Low-Tension Styling section for parents caring for their kids' hair.</p>
+      </details>
+      <details>
+        <summary>What if I'm not sure about my pattern or porosity?</summary>
+        <p>The quiz lets you answer "Not sure" for both, and your results tell you what was assumed. Treat your routine as a test and adjust based on how your hair responds.</p>
+      </details>
+      <details>
+        <summary>Is this medical advice?</summary>
+        <p>No. It's general hair-care guidance for informational purposes only. For scalp or hair-loss concerns, check with a qualified professional.</p>
+      </details>
+      <details>
+        <summary>How will I receive the bundle?</summary>
+        <p>It's a digital product. Delivery details will be listed here when checkout opens.</p>
+      </details>
+      <details>
+        <summary>Do you use affiliate links?</summary>
+        <p>Some product recommendations may include affiliate links. If you buy through them, we may earn a commission at no extra cost to you.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+{# ---------- Email waitlist (POST /waitlist) ---------- #}
+{# DRAFT: review the wording, especially what you promise to do with emails. #}
+{% set joined = get_flashed_messages(category_filter=["waitlist"]) %}
+{% set checkout_notes = get_flashed_messages(category_filter=["checkout"]) %}
+<section class="container" id="waitlist" aria-labelledby="waitlist-title">
+  <div class="card waitlist">
+    <div class="waitlist__copy">
+      <p class="eyebrow">Pre-launch</p>
+      <h2 id="waitlist-title">Join the <em>waitlist</em></h2>
+      {% if checkout_url %}
+      <p>The bundle is ready when you are.</p>
+      <a class="btn btn-primary" href="{{ url_for('checkout') }}">Get the Bundle</a>
+      {% else %}
+      <p>The bundle isn't open yet. Add your email and we'll let you know when it is.</p>
+      {% endif %}
+    </div>
+
+    <div class="waitlist__form">
+      {% for n in checkout_notes %}<div class="alert alert--info" role="status">{{ n }}</div>{% endfor %}
+      {% if joined %}
+        {% for m in joined %}<div class="alert alert--success" role="status">{{ m }}</div>{% endfor %}
+      {% else %}
+        {% if waitlist_error %}<div class="alert" role="alert">{{ waitlist_error }}</div>{% endif %}
+        <form method="post" action="{{ url_for('waitlist') }}" class="form">
+          {{ honeypot() }}
+          {{ input_field("waitlist-email", "email", "Email", type="email", value=waitlist_values.get('email', ''), required=True, autocomplete="email") }}
+          {{ select_field("waitlist-audience", "audience", "Whose hair is it for?", audience_options, selected=waitlist_values.get('audience', ''), placeholder="Prefer not to say") }}
+          <button type="submit" class="btn btn-primary">Join the Waitlist</button>
+        </form>
+        <p class="fineprint">We'll only use your email to tell you when the bundle opens.</p>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

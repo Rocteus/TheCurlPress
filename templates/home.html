@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+
+{% block title %}{{ brand }} | Free Textured Hair Diagnostic Quiz{% endblock %}
+
+{% block content %}
+{% from "_media.html" import image_slot with context %}
+{# ---------- Hero: photo with a semi-transparent copy panel ----------
+   Desktop: panel sits on the LEFT of the photo. Phones: panel sits at the BOTTOM of the photo.
+   Photo: static/img/hair_types/home-page-image.jpg (set in content.py). #}
+<section class="container hero-photo">
+  <div class="hero-photo__img">
+    {{ image_slot(hero_image, "home/hero", hero_alt, "media--hero") }}
+  </div>
+
+  <div class="hero-photo__panel">
+    <p class="eyebrow">Free textured-hair diagnostic</p>
+    <h1>Know your curls. <em>Build a routine that fits.</em></h1>
+    <p class="lead">
+      A free 6-question diagnostic for 3C&ndash;4C textured hair, for adults and for parents
+      caring for their kids' hair. Tell us your pattern, porosity, density, and strand thickness,
+      and get a tailored starting routine.
+    </p>
+    <div class="btn-row">
+      <a class="btn btn-primary btn-lg" href="{{ url_for('quiz') }}">Take the Free Quiz</a>
+      <a class="btn btn-ghost btn-lg" href="{{ url_for('bundle') }}">Explore the Bundle</a>
+    </div>
+    <p class="hero__meta">Free &middot; 6 questions &middot; Adult and kid hair &middot; 3C to 4C</p>
+  </div>
+</section>
+
+{# ---------- Sample preview (sits below the hero, not beside the photo) ---------- #}
+<section class="container sample">
+  <aside class="hero__card sample__card" aria-label="Sample result preview">
+    <span class="badge">Sample preview</span>
+    <p class="hero__card-title">A starting routine, matched to your answers</p>
+    <ul class="chips">
+      <li>Pattern: 4A/4B mix</li>
+      <li>Porosity: Low</li>
+      <li>Strand: Fine</li>
+    </ul>
+    <ol class="mini-routine">
+      <li>Build a simple wash-day flow: cleanse, condition, leave-in, seal/style.</li>
+      <li>Low porosity: lighter products, applied to damp hair.</li>
+      <li>Fine strands: go lightweight and be gentle when detangling.</li>
+    </ol>
+    <p class="fineprint">Illustration only. This is not your result.</p>
+  </aside>
+</section>
+
+{# ---------- How it works ---------- #}
+<section class="section section--tint" id="how-it-works" aria-labelledby="how-title">
+  <div class="container">
+    <div class="section__head center">
+      <p class="eyebrow">Three simple steps</p>
+      <h2 id="how-title">How It Works</h2>
+    </div>
+    <ol class="steps">
+      <li class="card step">
+        <span class="step__num" aria-hidden="true">01</span>
+        <h3>Answer 6 quick questions</h3>
+        <p>Pattern, porosity, density, strand thickness, and your biggest struggle. Not sure about pattern or porosity? "Not sure" is always an option.</p>
+      </li>
+      <li class="card step">
+        <span class="step__num" aria-hidden="true">02</span>
+        <h3>Get your tailored starting routine</h3>
+        <p>A short, ordered set of tips matched to your answers, for adult or kid hair.</p>
+      </li>
+      <li class="card step">
+        <span class="step__num" aria-hidden="true">03</span>
+        <h3>Unlock the full diagnostic playbook</h3>
+        <p>Go deeper with the {{ bundle_name }}: wash-day workflows, product pairing rules, styling techniques, and a Kids' Curl Care section.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+{# ---------- Routine categories ---------- #}
+<section class="section" aria-labelledby="cat-title">
+  <div class="container">
+    <div class="section__head">
+      <p class="eyebrow">What the quiz covers</p>
+      <h2 id="cat-title">Routine categories, <em>tailored to you</em></h2>
+      <p>Whatever your biggest struggle is, your result starts there.</p>
+    </div>
+    <ul class="categories">
+      {% for c in categories %}
+      <li class="card category">
+        <span class="badge">{{ c.tag }}</span>
+        <h3>{{ c.title }}</h3>
+        <p>{{ c.blurb }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+{# ---------- Bundle preview ---------- #}
+<section class="container" aria-labelledby="bundle-title">
+  <div class="preview">
+    <div>
+      <p class="eyebrow">One bundle, adults and kids</p>
+      <h2 id="bundle-title">The All-in-One Diagnostic <em>E-Book Bundle</em></h2>
+      <p>
+        Your quiz result is the starting line. The bundle expands on your profile with the
+        full playbook, built around the same tags the quiz uses, and includes a dedicated
+        section for kids' hair.
+      </p>
+      {% if bundle_price %}<p class="preview__price">{{ bundle_price }}</p>{% endif %}
+      <div class="btn-row">
+        <a class="btn btn-primary" href="{{ url_for('bundle') }}">See what is inside</a>
+      </div>
+    </div>
+    {# DRAFT: edit this list to match the real bundle contents #}
+    <ul class="checklist">
+      <li><strong>Wash-day workflows</strong> matched to your pattern, porosity, and density</li>
+      <li><strong>Product pairing rules</strong> so what you layer works together</li>
+      <li><strong>Styling techniques</strong> for definition, stretching, and low-tension styles</li>
+      <li><strong>Kids' Curl Care &amp; Low-Tension Styling</strong> for parents and caregivers, in the same bundle</li>
+    </ul>
+  </div>
+</section>
+
+{# ---------- Final CTA ---------- #}
+<section class="section container">
+  <div class="final-cta">
+    <h2>Ready to find <em>your starting routine?</em></h2>
+    <p>It's free, it's quick, and you can retake it anytime.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary btn-lg" href="{{ url_for('quiz') }}">Take the Free Quiz</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

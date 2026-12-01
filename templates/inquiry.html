@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Contact | {{ brand }}{% endblock %}
+{% block description %}Send a question, idea, comment, or partnership inquiry.{% endblock %}
+
+{% block content %}
+{% from "_form_macros.html" import input_field, select_field, textarea_field, honeypot %}
+<section class="container--narrow page">
+  <p class="eyebrow">Contact</p>
+  <h1>Questions, ideas, <em>and hellos</em></h1>
+  <hr class="rule">
+  <p class="lead">
+    Have a question, an idea for the guides, a comment, or a partnership in mind? Send a note below.
+  </p>
+
+  {% set sent = get_flashed_messages(category_filter=["inquiry"]) %}
+  <div class="card form-card" id="inquiry-form" style="margin-top:2rem">
+    {% if sent %}
+      {% for m in sent %}<div class="alert alert--success" role="status">{{ m }}</div>{% endfor %}
+      <div class="btn-row">
+        <a class="btn btn-ghost" href="{{ url_for('inquiry') }}">Send another message</a>
+        <a class="btn btn-ghost" href="{{ url_for('quiz') }}">Take the Free Quiz</a>
+      </div>
+    {% else %}
+      {% if errors %}
+      <div class="alert" role="alert">{{ errors.get('form') or "Please check the highlighted fields and try again." }}</div>
+      {% endif %}
+      <form method="post" action="{{ url_for('inquiry_submit') }}" class="form">
+        {{ honeypot() }}
+        {{ input_field("inquiry-name", "name", "Name", value=values.get('name', ''), error=errors.get('name'), autocomplete="name", maxlength=100) }}
+        {{ input_field("inquiry-email", "email", "Email", type="email", value=values.get('email', ''), error=errors.get('email'), required=True, autocomplete="email") }}
+        {{ select_field("inquiry-topic", "topic", "Topic", topics, selected=values.get('topic', ''), error=errors.get('topic'), required=True, placeholder="Choose a topic") }}
+        {{ textarea_field("inquiry-message", "message", "Message", value=values.get('message', ''), error=errors.get('message'), required=True, maxlength=2000) }}
+        <button type="submit" class="btn btn-primary">Send message</button>
+      </form>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

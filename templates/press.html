@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="press-feed">
+  <header class="press-header">
+    <p class="press-kicker">The Curl Press Editorial</p>
+    <h1>The Press</h1>
+    <p class="press-lead">Notes, routines, and perspectives on 3a–4c care across diverse skin tones.</p>
+  </header>
+
+  {% include "_subscribe.html" %}
+
+  {% if posts %}
+    <div class="press-list">
+      {% for post in posts %}
+        <article class="press-card">
+          <div class="press-meta">
+            <span>{{ post.date }}</span>
+            {% if post.category %}<span>• {{ post.category }}</span>{% endif %}
+            {% if post.status != "published" %}<span class="draft-badge">Draft</span>{% endif %}
+          </div>
+          <h2><a href="{{ url_for('press_article', slug=post.slug) }}">{{ post.title }}</a></h2>
+          {% if post.subtitle %}<p class="press-subtitle">{{ post.subtitle }}</p>{% endif %}
+          <a class="press-read-link" href="{{ url_for('press_article', slug=post.slug) }}">Read issue →</a>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="press-empty">No published posts yet. Add your first post in <code>content.py</code> and set <code>"status": "published"</code>.</p>
+  {% endif %}
+</section>
+{% endblock %}

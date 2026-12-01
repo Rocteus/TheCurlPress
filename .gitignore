@@ -1,0 +1,8 @@
+# Real visitor emails and messages live here. Never commit it.
+app_data.db
+*.db
+
+__pycache__/
+*.pyc
+.env
+mail_backup.jsonl

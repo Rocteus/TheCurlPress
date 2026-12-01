@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Question {{ step + 1 }} of {{ total }} | {{ brand }}{% endblock %}
+
+{% block content %}
+<section class="container--narrow page">
+  <div class="quiz__top">
+    <p class="quiz__count">Question {{ step + 1 }} of {{ total }}</p>
+    <form method="post" action="{{ url_for('restart') }}">
+      <button type="submit" class="btn-link">Start over</button>
+    </form>
+  </div>
+
+  <div class="progress" role="progressbar" aria-label="Quiz progress"
+       aria-valuemin="1" aria-valuemax="{{ total }}" aria-valuenow="{{ step + 1 }}">
+    <span style="width: {{ (step + 1) * 100 // total }}%"></span>
+  </div>
+
+  {% if error %}
+  <div role="alert" class="alert">{{ error }}</div>
+  {% endif %}
+
+  <form method="post" action="{{ url_for('quiz_submit') }}" class="card quiz__card">
+    <input type="hidden" name="step" value="{{ step }}">
+
+    <fieldset class="quiz__question">
+      <legend>{{ question.text }}</legend>
+
+      <div class="options {% if question.options|length > 3 %}options--two{% endif %}">
+        {% for value, label in question.options %}
+        <label class="option option--text">
+          <input
+            type="radio"
+            class="option__input"
+            name="{{ question.id }}"
+            value="{{ value }}"
+            {% if selected == value %}checked{% endif %}
+            {% if loop.first %}required{% endif %}>
+          <div class="option__body">
+
+            {# Quiz options are text-only on every question: no images, no placeholders. #}
+            <div class="option__text">{{ label }}</div>
+          </div>
+        </label>
+        {% endfor %}
+      </div>
+    </fieldset>
+
+    {# Next is first in the HTML so the Enter key submits "next", not "back". #}
+    <div class="quiz__actions">
+      <button type="submit" name="action" value="next" class="btn btn-primary btn-next">
+        {% if is_last %}See my results{% else %}Next{% endif %}
+      </button>
+      {% if not is_first %}
+      <button type="submit" name="action" value="back" formnovalidate class="btn btn-ghost btn-prev">
+        Back
+      </button>
+      {% endif %}
+    </div>
+  </form>
+</section>
+{% endblock %}

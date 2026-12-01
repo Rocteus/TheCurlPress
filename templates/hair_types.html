@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block title %}Textured Hair Types Guide | {{ brand }}{% endblock %}
+{% block description %}A friendly guide to 3C, 4A, 4B, 4C, and mixed 4A/4B curl patterns: curl structure, shrinkage, moisture retention, and everyday care.{% endblock %}
+
+{% block content %}
+{% from "_media.html" import image_slot with context %}
+{# DRAFT: all copy lives in content.py. Edit it in your own voice. #}
+{# IMAGES: one slot per pattern, static/img/hair_types/<id>.jpg (set in content.py). #}
+
+{# ---------- Hero ---------- #}
+<section class="container--narrow page center">
+  <p class="eyebrow">Hair types guide</p>
+  <h1>Know your <em>curl pattern</em></h1>
+  <hr class="rule">
+  <p class="lead">
+    A friendly guide to textured curl and coil patterns, from 3C to 4C and the mixed patterns
+    in between. See how each one is shaped, how it shrinks, how it holds moisture, and what
+    everyday care can look like.
+  </p>
+  <ul class="jump jump--center" aria-label="Jump to a pattern">
+    {% for t in types %}<li><a href="#{{ t.id }}">{{ t.name }}</a></li>{% endfor %}
+    <li><a href="#kids">Kids' hair</a></li>
+  </ul>
+</section>
+
+{# ---------- Pattern cards ---------- #}
+<section class="container section" aria-label="Curl patterns">
+  <ul class="types">
+    {% for t in types %}
+    <li>
+      <article class="card type-card" id="{{ t.id }}">
+        {{ image_slot(t.image, "hair_types/" ~ t.id, t.alt, "media--wide type-card__media") }}
+        <div class="type-card__body">
+        <header class="type-card__head">
+          <span class="type-card__badge">{{ t.name }}</span>
+          <h2>{{ t.tagline }}</h2>
+        </header>
+        <dl class="type-facts">
+          <div><dt>Curl structure</dt><dd>{{ t.structure }}</dd></div>
+          <div><dt>Shrinkage</dt><dd>{{ t.shrinkage }}</dd></div>
+          <div><dt>Moisture retention</dt><dd>{{ t.moisture }}</dd></div>
+        </dl>
+        <p class="type-card__tips-title">Everyday care</p>
+        <ul class="checklist">
+          {% for tip in t.tips %}<li>{{ tip }}</li>{% endfor %}
+        </ul>
+        </div>
+      </article>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+{# ---------- Care basics ---------- #}
+<section class="section section--tint" aria-labelledby="basics-title">
+  <div class="container">
+    <div class="section__head center">
+      <p class="eyebrow">For every pattern</p>
+      <h2 id="basics-title">Everyday care <em>basics</em></h2>
+      <p>These habits help whichever pattern you have.</p>
+    </div>
+    <ul class="inside">
+      {% for b in care_basics %}
+      <li class="card">
+        <h3>{{ b.title }}</h3>
+        <p>{{ b.text }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+{# ---------- Pattern is only part of it ---------- #}
+<section class="container--narrow section" aria-labelledby="more-title">
+  <div class="card">
+    <h2 id="more-title">Pattern is only <em>part of the picture</em></h2>
+    <p class="muted" style="margin-top:.75rem">
+      Most heads of hair are a mix, and patterns can change from section to section. Porosity
+      (how well hair absorbs and holds moisture), density (how much hair you have), and strand
+      thickness shape your routine just as much as pattern does. Treat any label here as a
+      starting point, and adjust based on how your hair feels after a few weeks.
+    </p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="{{ url_for('quiz') }}">Take the Free Quiz</a>
+    </div>
+  </div>
+</section>
+
+{# ---------- Kids' guide link ---------- #}
+<section class="container--narrow" id="kids" aria-labelledby="kids-title">
+  <div class="card promo">
+    <span class="badge">For parents and caregivers</span>
+    <h2 id="kids-title">Kids' curl patterns</h2>
+    <p>
+      Caring for a child's curls and coils is its own skill. See our guide to gentle detangling,
+      low-tension styles, tear-free wash days, and simple moisture routines.
+    </p>
+    <div class="btn-row">
+      <a class="btn btn-ghost" href="{{ url_for('hair_types_kids') }}">Read the Kids' Curl Patterns guide</a>
+    </div>
+  </div>
+</section>
+
+{# ---------- Final CTA ---------- #}
+<section class="section container">
+  <div class="final-cta">
+    <h2>Not sure which pattern <em>is yours?</em></h2>
+    <p>Answer six quick questions and get a starting routine matched to your hair.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary btn-lg" href="{{ url_for('quiz') }}">Take the Free Quiz</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

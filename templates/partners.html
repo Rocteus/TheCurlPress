@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="partners-page">
+  <header class="partners-header">
+    <p class="press-kicker">Paid Promotions &amp; Brand Partnerships</p>
+    <h1>Work With The Curl Press</h1>
+    <p class="press-lead">{{ partner_copy.intro if partner_copy and partner_copy.intro else "Partner with an inclusive haircare publication reaching readers across 3a–4c textures and varied skin tones." }}</p>
+  </header>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="form-messages">
+        {% for category, message in messages %}
+          <div class="flash-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <form method="post" action="{{ url_for('partners') }}" class="partner-form">
+    <div class="form-row">
+      <label for="brand_name">Brand Name *</label>
+      <input id="brand_name" name="brand_name" type="text" value="{{ form_data.brand_name if form_data else '' }}" required>
+    </div>
+
+    <div class="form-row">
+      <label for="contact_name">Contact Name *</label>
+      <input id="contact_name" name="contact_name" type="text" value="{{ form_data.contact_name if form_data else '' }}" required>
+    </div>
+
+    <div class="form-row">
+      <label for="contact_email">Contact Email *</label>
+      <input id="contact_email" name="contact_email" type="email" value="{{ form_data.contact_email if form_data else '' }}" required>
+    </div>
+
+    <div class="form-row">
+      <label for="website_or_social">Website or Social Handle</label>
+      <input id="website_or_social" name="website_or_social" type="text" value="{{ form_data.website_or_social if form_data else '' }}" placeholder="https://... or @brandhandle">
+    </div>
+
+    <div class="form-row">
+      <label for="campaign_goals">Article / Paid Placement Goals &amp; Budget *</label>
+      <textarea id="campaign_goals" name="campaign_goals" rows="5" required>{{ form_data.campaign_goals if form_data else '' }}</textarea>
+    </div>
+
+    <button type="submit" class="btn-pink">Submit Partnership Inquiry</button>
+  </form>
+</section>
+{% endblock %}

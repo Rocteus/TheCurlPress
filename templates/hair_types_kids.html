@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}Kids' Curl Patterns | {{ brand }}{% endblock %}
+{% block description %}Gentle detangling, low-tension styles, tear-free wash days, and simple moisture routines for parents and caregivers of children with textured curls and coils.{% endblock %}
+
+{% block content %}
+{% from "_media.html" import image_slot with context %}
+{# DRAFT: all copy lives in content.py. Edit it in your own voice. #}
+{# IMAGES: two slots, static/img/kids/<id>.jpg (set in KIDS_IMAGES in content.py).
+   Only use photos you own, with a parent or guardian's permission for any child shown. #}
+<section class="container--narrow page">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="{{ url_for('hair_types') }}">Hair Types</a></li>
+      <li aria-current="page">Kids' Hair</li>
+    </ol>
+  </nav>
+
+  <p class="eyebrow">For parents and caregivers</p>
+  <h1>Kids' curl patterns, <em>calm and simple</em></h1>
+  <hr class="rule">
+  <p class="lead">
+    Caring for a child's curls and coils works best when it's gentle, short, and predictable.
+    Here is how to make detangling, styling, and wash day easier on both of you.
+  </p>
+
+  <ul class="jump" aria-label="On this page">
+    {% for s in sections %}<li><a href="#{{ s.id }}">{{ s.title }}</a></li>{% endfor %}
+  </ul>
+
+  <div class="kids-gallery">
+    {% for img in images %}
+    <figure class="media-figure">
+      {{ image_slot(img.image, "kids/" ~ img.id, img.alt) }}
+      <figcaption><strong>{{ img.title }}</strong> {{ img.caption }}</figcaption>
+    </figure>
+    {% endfor %}
+  </div>
+
+  <div class="stack" style="margin-top:2.25rem">
+    {% for s in sections %}
+    <article class="card kids-section" id="{{ s.id }}">
+      <h2>{{ s.title }}</h2>
+      <p>{{ s.intro }}</p>
+      <ul class="checklist">
+        {% for tip in s.tips %}<li>{{ tip }}</li>{% endfor %}
+      </ul>
+    </article>
+    {% endfor %}
+  </div>
+
+  <div class="note">
+    <p>Good to know</p>
+    <ul>
+      {% for n in notes %}<li>{{ n }}</li>{% endfor %}
+    </ul>
+  </div>
+
+  <div class="card promo" style="margin-top:2.5rem">
+    <span class="badge">Next step</span>
+    <h2>Get a starting routine for your child</h2>
+    <p>
+      Take the free quiz and choose "My child (kid hair)" to get a simple routine. Want more?
+      The {{ bundle_name }}{% if bundle_price %} ({{ bundle_price }}){% endif %} includes a dedicated
+      Kids' Curl Care &amp; Low-Tension Styling section, alongside the adult playbooks.
+    </p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="{{ url_for('quiz') }}">Take the Free Quiz</a>
+      <a class="btn btn-ghost" href="{{ url_for('bundle') }}">See the Bundle</a>
+    </div>
+  </div>
+
+  <p style="margin-top:2rem">
+    <a href="{{ url_for('hair_types') }}">&larr; Back to all hair types</a>
+  </p>
+</section>
+{% endblock %}

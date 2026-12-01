@@ -1,0 +1,9 @@
+<section class="press-subscribe-box" aria-label="Newsletter and waitlist signup">
+  <h3>Get New Issues &amp; E-Book Launch Updates</h3>
+  <p>Join the list for new Curl Press dispatches and December 15 e-book bundle release details.</p>
+  <form method="post" action="{{ url_for('waitlist') if 'waitlist' in current_app.view_functions else '#waitlist' }}" class="press-subscribe-form">
+    <label for="press-email-input" class="sr-only">Email address</label>
+    <input id="press-email-input" type="email" name="email" placeholder="you@example.com" required>
+    <button type="submit" class="btn-pink">Join the Waitlist</button>
+  </form>
+</section>

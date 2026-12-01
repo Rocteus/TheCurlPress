@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ brand }} | Textured Hair Diagnostic{% endblock %}</title>
+  <meta name="description" content="{% block description %}A free 6-question textured-hair diagnostic for 3C to 4C hair, adult and kid. Get a tailored starting routine.{% endblock %}">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  {% set path = request.path %}
+  <header class="site-header">
+    <div class="container nav">
+      {# BRAND PLACEHOLDER: change BRAND_NAME in app.py #}
+      <a class="brand" href="{{ url_for('home') }}"><span class="brand__mark" aria-hidden="true"></span>{{ brand }}</a>
+      <nav aria-label="Main">
+        <ul class="nav__links">
+          <li><a href="{{ url_for('home') }}" {% if path == '/' %}aria-current="page"{% endif %}>Home</a></li>
+          <li><a href="{{ url_for('quiz') }}" {% if path.startswith('/quiz') or path.startswith('/results') %}aria-current="page"{% endif %}>Quiz</a></li>
+          <li><a href="{{ url_for('hair_types') }}" {% if path.startswith('/hair-types') %}aria-current="page"{% endif %}>Hair Types</a></li>
+          <li><a href="{{ url_for('bundle') }}" {% if path == '/bundle' or path == '/waitlist' %}aria-current="page"{% endif %}>Bundle</a></li>
+          <li><a href="{{ url_for('inquiry') }}" {% if path == '/inquiry' %}aria-current="page"{% endif %}>Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <a class="brand" href="{{ url_for('home') }}"><span class="brand__mark" aria-hidden="true"></span>{{ brand }}</a>
+      <nav aria-label="Footer">
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('quiz') }}">Quiz</a>
+        <a href="{{ url_for('hair_types') }}">Hair Types</a>
+        <a href="{{ url_for('bundle') }}">Bundle</a>
+        <a href="{{ url_for('inquiry') }}">Contact</a>
+      </nav>
+      <p class="disclaimer">
+        General hair-care guidance for informational purposes only. It is not medical advice.
+        If you have scalp or hair-loss concerns, check with a qualified professional.
+        Some links on this site may be affiliate links. If you buy through them, we may earn a
+        commission at no extra cost to you.
+      </p>
+      <p class="copyright">&copy; {{ current_year }} {{ brand }}</p>
+    </div>
+  </footer>
+</body>
+</html>

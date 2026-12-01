@@ -1,0 +1,16 @@
+{# Image slot: shows static/<path> when the file exists, else a clean dashed placeholder.
+   Import WITH context:  {% from "_media.html" import image_slot with context %}
+   Hide every empty placeholder at once with SHOW_IMAGE_SLOTS = False in app.py. #}
+{% macro image_slot(path, slot, alt="", modifier="") -%}
+{% set found = resolve_image(path) %}
+{% if found %}
+<div class="media {{ modifier }}">
+  <img class="media__img" src="{{ url_for('static', filename=found) }}" alt="{{ alt }}" loading="lazy">
+</div>
+{% elif show_image_slots %}
+<div class="media media--empty {{ modifier }}" data-image-slot="{{ slot }}">
+  <span class="media__label">Image slot</span>
+  <code>{{ path }}</code>
+</div>
+{% endif %}
+{%- endmacro %}
