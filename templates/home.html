@@ -28,25 +28,6 @@
   </div>
 </section>
 
-{# ---------- Sample preview (sits below the hero, not beside the photo) ---------- #}
-<section class="container sample">
-  <aside class="hero__card sample__card" aria-label="Sample result preview">
-    <span class="badge">Sample preview</span>
-    <p class="hero__card-title">A starting routine, matched to your answers</p>
-    <ul class="chips">
-      <li>Pattern: 4A/4B mix</li>
-      <li>Porosity: Low</li>
-      <li>Strand: Fine</li>
-    </ul>
-    <ol class="mini-routine">
-      <li>Build a simple wash-day flow: cleanse, condition, leave-in, seal/style.</li>
-      <li>Low porosity: lighter products, applied to damp hair.</li>
-      <li>Fine strands: go lightweight and be gentle when detangling.</li>
-    </ol>
-    <p class="fineprint">Illustration only. This is not your result.</p>
-  </aside>
-</section>
-
 {# ---------- How it works ---------- #}
 <section class="section section--tint" id="how-it-works" aria-labelledby="how-title">
   <div class="container">
@@ -71,26 +52,6 @@
         <p>Go deeper with the {{ bundle_name }}: wash-day workflows, product pairing rules, styling techniques, and a Kids' Curl Care section.</p>
       </li>
     </ol>
-  </div>
-</section>
-
-{# ---------- Routine categories ---------- #}
-<section class="section" aria-labelledby="cat-title">
-  <div class="container">
-    <div class="section__head">
-      <p class="eyebrow">What the quiz covers</p>
-      <h2 id="cat-title">Routine categories, <em>tailored to you</em></h2>
-      <p>Whatever your biggest struggle is, your result starts there.</p>
-    </div>
-    <ul class="categories">
-      {% for c in categories %}
-      <li class="card category">
-        <span class="badge">{{ c.tag }}</span>
-        <h3>{{ c.title }}</h3>
-        <p>{{ c.blurb }}</p>
-      </li>
-      {% endfor %}
-    </ul>
   </div>
 </section>
 
