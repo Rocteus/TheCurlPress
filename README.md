@@ -1,0 +1,1 @@
+Full-stack web application built with Python, Flask, HTML, and Tailwind CSS for textured hair care education and engagement. Features a modular backend (app.py, quiz.py, press.py, store.py, mailer.py), an interactive curl diagnostic flow, email waitlist capture, and editorial content.
